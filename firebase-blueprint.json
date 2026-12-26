@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile, economy, campaign progress, and audio preferences for Terra Clash.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the player." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "coins": { "type": "integer", "description": "Soft currency used for upgrades." },
+        "gems": { "type": "integer", "description": "Premium currency earned from missions and streaks." },
+        "highestStage": { "type": "integer", "description": "Highest unlocked campaign stage (1-16)." },
+        "endlessBestWave": { "type": "integer", "description": "Best wave reached in Endless mode." },
+        "loginStreak": { "type": "integer", "description": "Current 7-day login streak counter (0-7)." },
+        "lastClaimDate": { "type": "string", "description": "YYYY-MM-DD date string of last daily login reward claim." },
+        "musicEnabled": { "type": "boolean", "description": "Whether background music is enabled." },
+        "sfxEnabled": { "type": "boolean", "description": "Whether sound effects are enabled." },
+        "musicVolume": { "type": "number", "description": "Music volume between 0.0 and 1.0." },
+        "sfxVolume": { "type": "number", "description": "SFX volume between 0.0 and 1.0." },
+        "photoUrl": { "type": "string", "description": "Optional Google profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "coins", "gems", "highestStage", "endlessBestWave", "loginStreak", "lastClaimDate", "musicEnabled", "sfxEnabled", "musicVolume", "sfxVolume", "createdAt", "updatedAt"]
+    },
+    "UpgradeState": {
+      "title": "UpgradeState",
+      "description": "Upgrade level and selected visual skin tier for a plant, zombie, or yard defense system.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "category": { "type": "string", "enum": ["plant", "zombie", "yard"], "description": "Upgrade branch." },
+        "entityId": { "type": "string", "description": "Unique identifier of the plant, zombie, or yard system." },
+        "level": { "type": "integer", "description": "Upgrade level from 1 to 5." },
+        "selectedVisualTier": { "type": "integer", "description": "Displayed evolution appearance tier from 1 to 5." },
+        "customSkinFile": { "type": "string", "description": "Optional local filename for an AI-generated skin." },
+        "customSkinPrompt": { "type": "string", "description": "Optional prompt used for the AI skin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "category", "entityId", "level", "selectedVisualTier", "createdAt", "updatedAt"]
+    },
+    "DailyMission": {
+      "title": "DailyMission",
+      "description": "Daily mission progress and reward claim status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "dayKey": { "type": "string", "description": "YYYY-MM-DD key identifying the mission day." },
+        "missionType": { "type": "string", "description": "Mission metric key." },
+        "title": { "type": "string", "description": "Vietnamese mission description." },
+        "progress": { "type": "integer", "description": "Current progress count." },
+        "target": { "type": "integer", "description": "Target count required to complete." },
+        "rewardCoins": { "type": "integer", "description": "Coins rewarded upon claiming." },
+        "rewardGems": { "type": "integer", "description": "Gems rewarded upon claiming." },
+        "claimed": { "type": "boolean", "description": "Whether the player already claimed the reward." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "dayKey", "missionType", "title", "progress", "target", "rewardCoins", "rewardGems", "claimed", "createdAt", "updatedAt"]
+    },
+    "LabWavePreset": {
+      "title": "LabWavePreset",
+      "description": "Custom wave preset authored in the Lab Sandbox mode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Preset title." },
+        "mapId": { "type": "string", "enum": ["meadow", "canyon", "volcano", "lab"], "description": "Target map ID." },
+        "startingSun": { "type": "integer", "description": "Starting sun budget for the custom trial." },
+        "entries": { "type": "array", "description": "Bounded list (1-20) of wave spawn group maps." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "mapId", "startingSun", "entries", "createdAt", "updatedAt"]
+    },
+    "AiCreation": {
+      "title": "AiCreation",
+      "description": "Saved metadata for AI-generated skins, deep-thinking strategy plans, and soundtrack prompts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "creationType": { "type": "string", "enum": ["skin", "strategy", "music"], "description": "AI tool category." },
+        "title": { "type": "string", "description": "Short title for the creation." },
+        "prompt": { "type": "string", "description": "User prompt sent to Gemini." },
+        "imageSize": { "type": "string", "enum": ["1K", "2K", "4K"], "description": "Selected output resolution for skin generation." },
+        "targetEntityId": { "type": "string", "description": "Optional plant/zombie ID associated with a skin." },
+        "responseText": { "type": "string", "description": "Optional saved strategy advice text." },
+        "localImagePath": { "type": "string", "description": "Optional cached local filename for a generated image." },
+        "mapId": { "type": "string", "description": "Optional map ID for music studio entries." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "creationType", "title", "prompt", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user player profile, currency balance, progression, and audio settings."
+    },
+    "/users/{userId}/upgrades/{upgradeId}": {
+      "schema": { "$ref": "UpgradeState" },
+      "description": "Per-user plant, zombie, and yard upgrade levels and visual tiers."
+    },
+    "/users/{userId}/missions/{missionId}": {
+      "schema": { "$ref": "DailyMission" },
+      "description": "Per-user daily missions and claim states."
+    },
+    "/users/{userId}/labWaves/{waveId}": {
+      "schema": { "$ref": "LabWavePreset" },
+      "description": "Per-user custom Lab Sandbox wave presets."
+    },
+    "/users/{userId}/aiCreations/{creationId}": {
+      "schema": { "$ref": "AiCreation" },
+      "description": "Per-user saved AI Studio skins, strategy advice, and soundtrack briefs."
+    }
+  }
+}

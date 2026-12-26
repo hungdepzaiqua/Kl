@@ -1,0 +1,6 @@
+{
+  "name": "Terra Clash",
+  "description": "Game thủ thành hoạt hình 2D cổ điển với zombie biết bay, cây bắn laser, 4 bản đồ, cửa hàng nâng cấp ngoại hình/sân đấu, Phòng Thí Nghiệm, nhiệm vụ hàng ngày, đồng bộ Firebase và bộ công cụ AI sáng tạo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
